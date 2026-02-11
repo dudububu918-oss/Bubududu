@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffe4b5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 200px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* YES button */
+#yesBtn {
+    background: orange;
+    color: white;
+    animation: heartbeat 1s infinite;
+}
+
+/* NO button */
+#noBtn {
+    background: orange;
+    color: white;
+    position: relative;
+}
+
+/* Heart beat animation */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 20px;
+    display: none;
+}
+
+/* Angry dudu */
+#angry {
+    display: none;
+    margin-top: 15px;
+}
+
+#angry img {
+    width: 180px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Hugging Dudu Bubu -->
+    <img src="https://i.pinimg.com/originals/8b/7b/2b/8b7b2bfb93e3c6d8b1f2c3d66f9c71d1.gif" alt="Dudu Bubu Hug">
+
+    <h1>Will you be my love forever ♾️🫶?</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+
+    <div id="angry">
+        <img src="https://i.pinimg.com/originals/5f/9b/78/5f9b78e24c82b7ddcc5e0c89f1f4fdc8.gif">
+        <p><strong>Try again 😤</strong></p>
+    </div>
+
+    <div id="message">Yayyy 💖 I knew it! Forever starts now 🫶♾️</div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const angry = document.getElementById("angry");
+const yesBtn = document.getElementById("yesBtn");
+const msg = document.getElementById("message");
+
+// NO button behavior
+noBtn.addEventListener("mouseover", showAngry);
+noBtn.addEventListener("click", showAngry);
+
+function showAngry() {
+    angry.style.display = "block";
+    msg.style.display = "none";
+}
+
+// YES button behavior
+yesBtn.addEventListener("click", () => {
+    angry.style.display = "none";
+    msg.style.display = "block";
+});
+</script>
+
+</body>
+</html>
